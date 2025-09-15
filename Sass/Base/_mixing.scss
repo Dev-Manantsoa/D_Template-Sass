@@ -1,0 +1,119 @@
+@mixin flex($justify: center, $align: center, $wrap: nowrap, $direction: row) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+  flex-direction: $direction;
+}
+
+
+@mixin breakpoint($size) {
+  @if $size == mobile {
+    @media screen and (max-width: 767px) {
+      @content;
+    }
+  } @else if $size == tablet {
+    @media screen and (min-width: 768px) and (max-width: 1024px) {
+      @content;
+    }
+  } @else if $size == desktop {
+    @media screen and (min-width: 1025px) {
+      @content;
+    }
+  }
+}
+
+
+@mixin border($size: 1px, $style: solid, $color: black, $radius: 0, $padding: 0) {
+  border: $size $style $color;
+  @if $radius != 0 {
+    border-radius: $radius;
+  }
+  @if $padding != 0 {
+    padding: $padding;
+  }
+}
+
+
+@mixin grid($columns: 2, $gap: 1rem) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+
+@mixin center-absolute($translateX: -50%, $translateY: -50%) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate($translateX, $translateY);
+}
+
+
+@mixin bg-img($gardient: null,$images: null,$position: center center,$size: cover,$repeat: no-repeat) {
+  $bg-layers: ();
+  @if $gardient != null {
+    $bg-layers: append($bg-layers, $gardient)
+  }
+  $bg-layers: append($bg-layers, url(#{$images}));
+  background-image: $bg-layers;
+  background-position: $position;
+  background-size: $size;
+  background-repeat: $repeat;
+}
+
+
+@mixin btn($color: white, $bg: black, $padding: 0.75rem 1.5rem, $radius: 5px) {
+  background-color: $bg;
+  color: $color;
+  padding: $padding;
+  border-radius: $radius;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
+  border: none;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+
+  &:hover {
+    background-color: darken($bg, 10%);
+    transform: scale(1.03);
+  }
+}
+
+@mixin transition($props: all, $time: 0.3s, $ease: ease) {
+  transition: $props $time $ease;
+}
+
+@mixin margin-top($margin: 2rem) {
+  margin-top: $margin;
+}
+
+@mixin margin-bottom($margin: 2rem) {
+  margin-bottom: $margin;
+}
+
+
+@mixin pt-to-px($pt) {
+  font-size: ($pt * 1.333) + px;
+}
+
+@mixin shadow($x: 2px, $y: 15px, $blur: 15px, $color: rgba(0,0,0,0.15)) {
+  box-shadow: $x $y $blur $color;
+}
+
+@mixin overflow-scroll($x: auto, $y: auto) {
+  overflow-x: $x;
+  overflow-y: $y;
+}
+
+@mixin responsive-font($min: 14px, $max: 24px) {
+  font-size: clamp($min, 2vw, $max);
+}
+
+@mixin circular($size: 50px) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  overflow: hidden;
+}
